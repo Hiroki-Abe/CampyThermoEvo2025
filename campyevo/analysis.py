@@ -1,4 +1,4 @@
-"""Summaries computed from simulation results (tables for the manuscript)."""
+"""Summaries computed from simulation results (tables in the paper)."""
 from __future__ import annotations
 
 import numpy as np
@@ -143,8 +143,7 @@ def gain_same_treatment(res: SimResult, t_test: float, cycle: int = 10) -> dict:
 
 def beta_poisson(dose, alpha: float = 0.145, beta: float = 7.59):
     """Approximate Beta-Poisson dose-response. alpha=0.145, beta=7.59 are the
-    values of Medema et al. (1996) for infection by C. jejuni; check that the
-    reference cited in the manuscript matches the values used."""
+    values of Medema et al. (1996) for infection by C. jejuni."""
     return 1.0 - (1.0 + np.asarray(dose, float) / beta) ** (-alpha)
 
 

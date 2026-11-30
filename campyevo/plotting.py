@@ -476,7 +476,7 @@ def fig5_survival_curves_before_after(results_inter: dict, post, T: dict, conds=
 
 
 # ---------------------------------------------------------------------------
-# Fig. 1 (new): variability of present-day strains, from the data
+# Fig. 1: variability of present-day strains, from the data
 # ---------------------------------------------------------------------------
 
 LOW_RES, HIGH_RES = "#2a78d6", "#1baf7a"     # categorical slots 1 and 3 (validated all-pairs)
@@ -626,7 +626,7 @@ def figS1_validation(val_atcc, val_inter, mu_t, cov_t, md2):
 
 
 def figS2_means_over_cycles(results_inter: dict, results_atcc: dict, conds=("none", "2log", "4log", "6log")):
-    """Fig. S2: geometric-mean δ and p of the surviving lineages over cycles (former Fig. 5).
+    """Fig. S2: geometric-mean δ and p of the surviving lineages over cycles.
     Solid: start from present-day strains; dashed: start from ATCC 33560."""
     fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.0))
     for ax, col, yl in [(axes[0], "lndelta_mean", DELTA_SHORT), (axes[1], "lnp_mean", "Curve shape, p")]:

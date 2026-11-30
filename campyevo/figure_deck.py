@@ -7,7 +7,7 @@ Notebook 04 calls :func:`build_pptx` and :func:`build_pdf` to put them together:
 * the picture is the SVG (vector) with the PNG as fallback. In PowerPoint 365 / 2019+,
   right-click > "Convert to Shape" turns it into editable lines and text boxes;
 * the legend is in the speaker notes of each slide;
-* figures drawn by hand (Fig. 2 flowchart, Fig. S7 DAG) are taken from figures_manual/
+* figures drawn by hand (Fig. 2, Fig. S7) are taken from figures_manual/
   when present (svg, png or pdf->png), otherwise a placeholder slide is inserted.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 class FigureSpec:
     number: str          # "1", "S3a", ...
     stem: str            # file name without extension
-    message: str         # one-sentence take-home message (first sentence of the legend)
+    message: str         # first sentence of the legend
     legend: str          # rest of the legend
     source: str          # notebook that makes it, or "manual"
 
@@ -120,7 +120,7 @@ SUPPLEMENTARY = [
                "The cycle of Fig. 2, written formally.",
                "The Metropolis–Hastings step and the stochastic thermal death "
                "simulation of one heating–regrowth cycle, with the notation of "
-               "Text S2 (former Fig. 2b).",
+               "Text S2.",
                "manual"),
     FigureSpec("S8a", "FigS8a_where_lineages_end_ATCC33560",
                "Fig. 4 for lineages started from ATCC 33560.",
