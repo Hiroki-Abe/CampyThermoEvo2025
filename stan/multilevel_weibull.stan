@@ -1,10 +1,10 @@
 // Multilevel modified-Weibull model for thermal inactivation of C. jejuni
-// (Equations 1a-1d of the manuscript), written for CmdStan >= 2.33.
+// (Equations 1 to 4 of the manuscript), written for CmdStan >= 2.33.
 //
-//   (1a) N_plate ~ Poisson( 10^(log10 N_t) * V / 10^d )
-//   (1b) log10 N_t = log10 N_0 - 6 * ( t / (6*delta) )^p
-//   (1c) (ln delta, ln p)_curve  ~ MVN_intra( (ln delta, ln p)_strain , COV_intra )
-//   (1d) (ln delta, ln p)_strain ~ MVN_inter( (ln delta, ln p)_mean   , COV_inter )
+//   (1) N_plate ~ Poisson( 10^(log10 N_t) * V / 10^d )
+//   (2) log10 N_t = log10 N_0 - 6 * ( t / (6*delta) )^p
+//   (3) (ln delta, ln p)_curve  ~ MVN_intra( (ln delta, ln p)_strain , COV_intra )
+//   (4) (ln delta, ln p)_strain ~ MVN_inter( (ln delta, ln p)_mean   , COV_inter )
 //
 // One "curve" is one replicate experiment of one strain. Indexing by curve,
 // rather than by a rectangular [strain, replicate] array, means that every
@@ -63,8 +63,8 @@ parameters {
   vector<lower=0>[2] sigma_intra;
   cholesky_factor_corr[2] Lcorr_intra;
 
-  array[S] vector[2] theta_strain;   // (ln delta, ln p) strain means, Eq. 1d
-  array[J] vector[2] theta_curve;    // (ln delta, ln p) of each replicate curve, Eq. 1c
+  array[S] vector[2] theta_strain;   // (ln delta, ln p) strain means, Eq. 4
+  array[J] vector[2] theta_curve;    // (ln delta, ln p) of each replicate curve, Eq. 3
 }
 
 transformed parameters {
@@ -72,7 +72,7 @@ transformed parameters {
 }
 
 model {
-  // ---- likelihood (Eq. 1a, 1b) ----------------------------------------
+  // ---- likelihood (Eqs. 1 and 2) --------------------------------------
   {
     vector[N] log10_N = logC0[curve] - n_dilu;
     vector[J] lnd;
@@ -84,7 +84,7 @@ model {
     count ~ poisson_log(LN10 * log10_N + log_V);
   }
 
-  // ---- hierarchical structure (Eq. 1c, 1d) ----------------------------
+  // ---- hierarchical structure (Eqs. 3 and 4) --------------------------
   theta_strain ~ multi_normal_cholesky(mu_inter, diag_pre_multiply(sigma_inter, Lcorr_inter));
   theta_curve  ~ multi_normal_cholesky(theta_strain[strain_of_curve],
                                        diag_pre_multiply(sigma_intra, Lcorr_intra));
@@ -97,8 +97,8 @@ model {
 }
 
 generated quantities {
-  // Names chosen to match the keys used by the simulation code
-  // (Paras0_between, cov_between, cov_within in the original pickle).
+  // These names match the fields of Posterior in the Python code. The original
+  // PyStan 2.19 pickle used cov_between and cov_within for the same two matrices.
   matrix[2, 2] cov_inter  = multiply_lower_tri_self_transpose(diag_pre_multiply(sigma_inter, Lcorr_inter));
   matrix[2, 2] cov_intra  = multiply_lower_tri_self_transpose(diag_pre_multiply(sigma_intra, Lcorr_intra));
   real corr_inter = cov_inter[1, 2] / sqrt(cov_inter[1, 1] * cov_inter[2, 2]);
