@@ -11,7 +11,7 @@ variability measured among and within strains. *Microbiology Spectrum* (2026).
 ```
 data/            plate counts at 55 °C (Cam_all_55C_2024_01_31.csv), synthetic test data
 campyevo/        Python package (data handling, Stan fitting, simulation, figures)
-stan/            multilevel Weibull model (Eqs. 1a-1d)
+stan/            multilevel Weibull model (Eqs. 1-4)
 notebooks/       01-04, run in order
 figures_manual/  Fig. 2 and Fig. S7
 results/tables/  output tables from our run
@@ -43,7 +43,7 @@ survival curves and 1,276 plate counts.
 |---|---|
 | `01_fit_multilevel_model` | model fit, Fig. 1, Tables S1a-b |
 | `02_main_simulations` | Figs. 3-6, Figs. S2, S8 |
-| `03_supplementary_analyses` | Text S1, Figs. S1, S3-S6, Tables S2-S5 |
+| `03_supplementary_analyses` | Text S2, Figs. S1, S3-S6, Tables S2-S5 |
 | `04_figures_powerpoint` | figure files (PPTX/PDF) and legends |
 
 The tables in `results/tables/` can be used to check the values in the paper
@@ -75,8 +75,10 @@ testing.
 | *L* | `SimSettings.L` |
 | *t*<sub>heating</sub> | `SimSettings.t_heating` |
 
-In the Stan model, `cov_between` and `cov_within` correspond to
-COV<sub>inter</sub> and COV<sub>intra</sub>.
+The Stan model and the Python code both use `inter` and `intra`. The names
+`between` and `within` appear only in the stored output of the earlier PyStan
+2.19 fit, which `Posterior.from_pystan_pickle` can read: there the same three
+quantities are `Paras0_between`, `cov_between` and `cov_within`.
 
 ## License
 
